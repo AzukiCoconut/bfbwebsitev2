@@ -1,0 +1,294 @@
+---
+import Logo from './Logo.astro';
+import Hamburger from './Hamburger.astro';
+---
+
+<!-- Top Navigation -->
+<header class="sticky top-0 left-0 z-100 w-full bg-white py-4">
+	<nav aria-label="Primary">
+		<div
+			class="w-[92%] container-width mx-auto flex items-center justify-between"
+		>
+			<!-- Logo -->
+			<a href="/" class="w-20 h-12.5 shrink-0"><Logo /> </a>
+			<!-- Desktop Nav  -->
+			<div class="hidden lg:flex items-center gap-8 xl:gap-6">
+				<a
+					href="/"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>Home</a
+				>
+				<!-- Services with dropdown -->
+				<div class="relative" id="services-dropdown">
+					<button
+						id="services-toggle"
+						class="inline-flex items-center text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+						aria-haspopup="true"
+						aria-expanded="false"
+						aria-controls="services-menu"
+						>Services <svg
+							class="h-4 w-4 transition-transform"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path
+								fill-rule="evenodd"
+								d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
+								clip-rule="evenodd"></path>
+						</svg></button
+					>
+					<!-- Dropdown panel -->
+					<div
+						id="services-menu"
+						role="menu"
+						aria-label="Services"
+						data-open="false"
+						class="invisible opacity-0 pointer-events-none transition duration-150 ease-out absolute left-0 mt-2 w-90 bg-white rounded-xl"
+					>
+						<div class="py-2">
+							<a
+								href="/comprehensive_bookkeeping_cleanup"
+								role="menuitem"
+								class="block px-4 py-2 text-sm hover:bg-lt-gray"
+								>Comprehensive Bookkeeping Cleanup</a
+							>
+							<a
+								href="/accounts-receivable-and-payable-management"
+								role="menuitem"
+								class="block px-4 py-2 text-sm hover:bg-lt-gray"
+								>Receivable & Payable Management</a
+							>
+							<a
+								href="/accurate-payroll-processing"
+								role="menuitem"
+								class="block px-4 py-2 text-sm hover:bg-lt-gray"
+								>Accurate Payroll Processing</a
+							>
+							<a
+								href="/tax-preparation-and-strategy"
+								role="menuitem"
+								class="block px-4 py-2 text-sm hover:bg-lt-gray"
+								>Tax Preparation and Strategy</a
+							>
+							<a
+								href="/tailored-financial-consulting"
+								role="menuitem"
+								class="block px-4 py-2 text-sm hover:bg-lt-gray"
+								>Tailored Financial Consulting</a
+							>
+							<a
+								href="/trusted-financial-partnership"
+								role="menuitem"
+								class="block px-4 py-2 text-sm hover:bg-lt-gray"
+								>Trusted Financial Partnership</a
+							>
+						</div>
+					</div>
+				</div>
+				<a
+					href="/Pricing"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>Pricing</a
+				>
+				<a
+					href="/#aboutus"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>About Us</a
+				>
+
+				<a
+					href="/#reviews"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>Reviews</a
+				>
+
+				<a
+					href="/#faq"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>FAQs</a
+				>
+
+				<a
+					href="/#contact"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>Contact Us</a
+				>
+
+				<a
+					href="/comingsoon"
+					class="text-xs lg:text-sm xl:text-base font-semibold hover:text-primary"
+					>Blog</a
+				>
+			</div>
+			<a
+				href="/Booking"
+				class="hidden lg:block text-white
+				px-5
+				mx-6
+				py-2
+				rounded-full
+				bg-primary hover:opacity-70 cursor-pointer shadow-xl text-xs lg:text-sm xl:text-base"
+				target="_blank">Contact Us</a
+			>
+			<!-- Mobile hamburger -->
+			<Hamburger />
+		</div>
+	</nav>
+</header>
+
+<!-- Backdrop -->
+ <div id="backdrop" aria-hidden="true">
+
+ </div>
+ <!-- Mobile Drawer (slides in from the right) -->
+  <aside id="mobile-drawer" class="fixed right-0 top-0 z-50 h-full w-full max-w-[80vw] translate-x-full bg-white shadow-xl transition-transform duration-300 ease-in-out border border-lt-gray" aria-hidden="true">
+    <div class="flex items-center justify-between px-4 py-4 border-b border-lt-gray">
+        <button
+			id="menu-close"
+			class="inline-flex items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+			aria-label="Close menu"
+		>
+			<svg
+				class="h-6 w-6"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				aria-hidden="true"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M6 18L18 6M6 6l12 12"></path>
+			</svg>
+		</button>
+    </div>
+    <nav class="px-4 py-3 space-y-1" aria-label="Mobile">
+        <a
+			href="/"
+			class="block rounded-lg px-3 py-2 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+			>Home</a
+		>
+    </nav>
+
+  </aside>
+<style>
+	/* Toggle visibility via [data-open] attribute */
+	#services-menu[data-open='true'] {
+		visibility: visible;
+		opacity: 1;
+		pointer-events: auto;
+		transform-origin: top right;
+		transition:
+			opacity 150ms ease-out,
+			transform 150ms ease-out;
+	}
+	/* Optional: add a subtle scale for open */
+	#services-menu[data-open='true'] {
+		transform: scale(1);
+	}
+	#services-menu[data-open='false'] {
+		transform: scale(0.98);
+	}
+	/* Rotate the chevron when open (JS will add .rotate class) */
+	#services-toggle .rotate {
+		transform: rotate(180deg);
+	}
+</style>
+<script type="module">
+	// ---------- Mobile Drawer ----------
+	const toggleBtn = document.getElementById('menu-toggle');
+	const closeBtn = document.getElementById('menu-close');
+	const drawer = document.getElementById('mobile-drawer');
+	const backdrop = document.getElementById('backdrop');
+
+	const openDrawer = () => {
+		drawer.classList.remove('translate-x-full');
+		backdrop.classList.add('opacity-100', 'pointer-events-auto');
+		toggleBtn?.setAttribute('aria-expanded', 'true');
+		drawer?.setAttribute('aria-hidden', 'false');
+		document.documentElement.style.overflow = 'hidden';
+	};
+
+	const closeDrawer = () => {
+		drawer.classList.add('translate-x-full');
+		backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+		toggleBtn?.setAttribute('aria-expanded', 'false');
+		drawer?.setAttribute('aria-hidden', 'true');
+		document.documentElement.style.overflow = '';
+	};
+
+	toggleBtn?.addEventListener('click', openDrawer);
+	closeBtn?.addEventListener('click', closeDrawer);
+	backdrop?.addEventListener('click', closeDrawer);
+
+	//Close drawer with Escape
+	window.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') {
+			closeDrawer();
+			closeServices(); // also close services if open
+		}
+	});
+
+	// If resizing to desktop, ensure drawer is closed
+	const mm = window.matchMedia('(min-width: 768px)');
+	const handleMedia = (e) => {
+		if (e.matches) closeDrawer();
+	};
+	mm.addEventListener?.('change', handleMedia);
+
+	// ---------- Services Dropdown (Desktop click-to-toggle) ----------
+	const servicesRoot = document.getElementById('services-dropdown');
+	const servicesToggle = document.getElementById('services-toggle');
+	const servicesMenu = document.getElementById('services-menu');
+	const chevron = servicesToggle?.querySelector('svg');
+
+	const openServices = () => {
+		servicesMenu?.setAttribute('data-open', 'true');
+		servicesToggle?.setAttribute('aria-expanded', 'true');
+		chevron?.classList.add('rotate');
+	};
+	const closeServices = () => {
+		servicesMenu?.setAttribute('data-open', 'false');
+		servicesToggle?.setAttribute('aria-expanded', 'false');
+		chevron?.classList.remove('rotate');
+	};
+	const isServicesOpen = () =>
+		servicesMenu?.getAttribute('data-open') === 'true';
+
+	// Toggle on button click
+	servicesToggle?.addEventListener('click', (e) => {
+		e.stopPropagation();
+		if (isServicesOpen()) {
+			closeServices();
+		} else {
+			openServices();
+			// Move focus to first item for keyboard users
+			const firstItem = servicesMenu?.querySelector(
+				'a, button, [tabindex]:not([tabindex="-1"])',
+			);
+			firstItem?.focus({ preventScroll: true });
+		}
+	});
+
+	// Close on outside click
+	document.addEventListener('click', (e) => {
+		if (!servicesRoot?.contains(e.target)) {
+			closeServices();
+		}
+	});
+
+	// Manage focus: close when focus leaves the dropdown entirely (Tabbing away)
+	servicesRoot?.addEventListener('focusout', (e) => {
+		// If the next focused element is outside the servicesRoot, close
+		const related = e.relatedTarget;
+		if (related && !servicesRoot.contains(related)) {
+			closeServices();
+		}
+	});
+
+	// Optional: open on hover (comment out if you want strictly click-only)
+	//servicesRoot?.addEventListener('mouseenter', openServices);
+	//servicesRoot?.addEventListener('mouseleave', closeServices);
+</script>
